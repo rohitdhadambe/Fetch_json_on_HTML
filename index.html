@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz App</title>
+</head>
+<body>
+    <div id="quiz-container">
+        <div class="question" id="question"></div>
+        <div id="options"></div>
+        <button id="next-btn">Next Question</button>
+    </div>
+
+    <script>
+        let questions = [];  // Will hold our JSON data
+        let currentIndex = 0; // Which question we’re on
+
+        // Fetch JSON data from file
+        fetch('response.json')
+            .then(res => res.json())
+            .then(data => {
+                questions = data;
+                showQuestion();
+            })
+            .catch(err => console.error("Error loading questions:", err));
+
+        // Function to show a question
+        function showQuestion() {
+            let q = questions[currentIndex];
+            document.getElementById("question").textContent = q.question;
+
+            let optionsHtml = "";
+            q.options.forEach(option => {
+                optionsHtml += `<label class="option">
+                    <input type="radio" name="answer" value="${option}"> ${option}
+                </label>`;
+            });
+
+            document.getElementById("options").innerHTML = optionsHtml;
+        }
+
+        // Next button click
+        document.getElementById("next-btn").addEventListener("click", () => {
+            let selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                alert("Please select an answer first!");
+                return;
+            }
+
+            let answer = selected.value;
+            let correct = questions[currentIndex].correct;
+
+            if (answer === correct) {
+                alert("✅ Correct!");
+            } else {
+                alert(`❌ Wrong! Correct answer is: ${correct}`);
+            }
+
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                showQuestion();
+            } else {
+                alert("🎉 Quiz Finished!");
+            }
+        });
+    </script>
+</body>
+</html>
