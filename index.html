@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Quiz App</title>
 </head>
+
 <body>
     <div id="quiz-container">
         <div class="question" id="question"></div>
@@ -13,8 +14,8 @@
     </div>
 
     <script>
-        let questions = [];  // Will hold our JSON data
-        let currentIndex = 0; // Which question we’re on
+        let questions = [];
+        let currentIndex = 0;
 
         // Fetch JSON data from file
         fetch('response.json')
